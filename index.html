@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Up Glamour</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="spinner" class="spinner-container">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Carregando...</span>
+        </div>
+    </div>
+
+    <div id="main-content" class="container-fluid d-none">
+        <h1 class="text-center my-4">Make Up Glamour</h1>
+
+        <nav class="nav nav-pills nav-justified bg-light py-2 sticky-top">
+            <a class="nav-link active" id="home-tab" data-bs-toggle="pill" data-bs-target="#home" role="tab" aria-controls="home" aria-selected="true" data-bs-title="Página Inicial">
+                <i class="fas fa-home d-block d-md-inline"></i>
+                <span class="d-block d-md-inline">Início</span>
+            </a>
+            <a class="nav-link" id="mais-vendidos-tab" data-bs-toggle="pill" data-bs-target="#mais-vendidos" role="tab" aria-controls="mais-vendidos" aria-selected="false" data-bs-title="Produtos mais populares">
+                <i class="fas fa-star d-block d-md-inline"></i>
+                <span class="d-block d-md-inline">Populares</span>
+            </a>
+            <a class="nav-link" id="lancamentos-tab" data-bs-toggle="pill" data-bs-target="#lancamentos" role="tab" aria-controls="lancamentos" aria-selected="false" data-bs-title="Novidades da loja">
+                <i class="fas fa-gift d-block d-md-inline"></i>
+                <span class="d-block d-md-inline">Lançamentos</span>
+            </a>
+            <a class="nav-link" id="dicas-tab" data-bs-toggle="pill" data-bs-target="#dicas" role="tab" aria-controls="dicas" aria-selected="false" data-bs-title="Tutoriais e dicas de maquiagem">
+                <i class="fas fa-lightbulb d-block d-md-inline"></i>
+                <span class="d-block d-md-inline">Dicas</span>
+            </a>
+            <a class="nav-link" id="contato-tab" data-bs-toggle="pill" data-bs-target="#contato" role="tab" aria-controls="contato" aria-selected="false" data-bs-title="Fale com a gente">
+                <i class="fas fa-envelope d-block d-md-inline"></i>
+                <span class="d-block d-md-inline">Contato</span>
+            </a>
+        </nav>
+
+        <div class="tab-content" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                <h3>Bem-vinda à Make Up Glamour!</h3>
+                <p>Descubra o mundo da beleza com nossa linha exclusiva de maquiagens. Realce sua beleza com produtos de alta qualidade.</p>
+            </div>
+
+            <div class="tab-pane fade" id="mais-vendidos" role="tabpanel" aria-labelledby="mais-vendidos-tab">
+                <h3>Nossos Queridinhos</h3>
+                <ul>
+                    <li>**Batom Líquido Matte** - Cor 'Pétala de Rosa'</li>
+                    <li>**Máscara de Cílios Volume Extra** - À prova d'água</li>
+                    <li>**Paleta de Sombras 'Céu Rosa'** - 12 cores vibrantes</li>
+                </ul>
+            </div>
+
+            <div class="tab-pane fade" id="lancamentos" role="tabpanel" aria-labelledby="lancamentos-tab">
+                <h3>Novidades Chegando!</h3>
+                <p>Fique de olho nos nossos próximos lançamentos!</p>
+                <ul>
+                    <li>**Kit de Pincéis Profissionais** - Edição limitada</li>
+                    <li>**Brilho Labial Holográfico** - 'Brilho Estelar'</li>
+                </ul>
+            </div>
+
+            <div class="tab-pane fade" id="dicas" role="tabpanel" aria-labelledby="dicas-tab">
+                <h3>Dicas de Maquiagem</h3>
+                <p>Aprenda a fazer makes incríveis com nossos tutoriais rápidos:</p>
+                <ul>
+                    <li>Como preparar a pele para a maquiagem</li>
+                    <li>Guia para combinar batom com a sua roupa</li>
+                    <li>Estratégias para uma maquiagem duradoura</li>
+                </ul>
+            </div>
+
+            <div class="tab-pane fade" id="contato" role="tabpanel" aria-labelledby="contato-tab">
+                <h3>Fale Conosco</h3>
+                <p>Entre em contato pelo e-mail: contato@makeupglamour.com.br</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Notificação</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body"></div>
+        </div>
+        <div id="timeToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Hora Atual</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Função para mostrar o spinner
+            function showSpinner() {
+                document.getElementById('spinner').classList.remove('d-none');
+                document.getElementById('main-content').classList.add('d-none');
+            }
+
+            // Função para esconder o spinner e mostrar o conteúdo
+            function hideSpinner() {
+                setTimeout(() => {
+                    document.getElementById('spinner').classList.add('d-none');
+                    document.getElementById('main-content').classList.remove('d-none');
+                }, 2000); // 2 segundos de atraso para simular o carregamento
+            }
+            
+            // Inicia o carregamento
+            showSpinner();
+            hideSpinner();
+
+            // Ativa os tooltips
+            const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="pill"]'));
+            const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl, {
+                    delay: { "show": 500, "hide": 100 }
+                });
+            });
+
+            // Adiciona um evento de click para mostrar o toast
+            const tabTriggers = document.querySelectorAll('[data-bs-toggle="pill"]');
+            tabTriggers.forEach(trigger => {
+                trigger.addEventListener('click', function(event) {
+                    const tabName = event.target.textContent.trim();
+                    const toastBody = document.querySelector('#liveToast .toast-body');
+                    toastBody.textContent = `Você está na seção "${tabName}".`;
+                    
+                    const toast = new bootstrap.Toast(document.getElementById('liveToast'));
+                    toast.show();
+                });
+            });
+
+            // Desafio: Mostrar a hora atual a cada 10 segundos
+            function showTimeToast() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('pt-BR');
+                const timeToastBody = document.querySelector('#timeToast .toast-body');
+                timeToastBody.textContent = `Hora atual: ${timeString}`;
+                
+                const timeToast = new bootstrap.Toast(document.getElementById('timeToast'));
+                timeToast.show();
+            }
+
+            // Chama a função a cada 10 segundos
+            setInterval(showTimeToast, 10000); // 10000 ms = 10 segundos
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* maquiagem-style2.css */
+
+/* Importa uma fonte elegante do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+/* Estilos Globais */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fcf6f9; /* Off-white com toque rosa */
+    color: #444;
+}
+
+/* Título Principal */
+.container-fluid h1 {
+    font-family: 'Playfair Display', serif;
+    color: #a45a6c; /* Rosa antigo */
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Navbar de Navegação */
+.nav-pills {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    padding: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.nav-pills .nav-link {
+    color: #a45a6c;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-pills .nav-link i {
+    font-size: 1.3rem;
+}
+
+.nav-pills .nav-link:hover {
+    color: #fff;
+    background-color: #d194a2; /* Rosa mais claro */
+}
+
+.nav-pills .nav-link.active {
+    background-color: #a45a6c;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(164, 90, 108, 0.4);
+}
+
+/* Conteúdo Principal */
+.tab-content {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    min-height: 40vh;
+}
+
+.tab-content h3 {
+    font-family: 'Playfair Display', serif;
+    color: #884d5d; /* Marrom avermelhado */
+    font-weight: 700;
+    border-bottom: 2px solid #a45a6c;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.tab-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.tab-content ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.tab-content li {
+    background-color: #fef1f5; /* Rosa muito claro */
+    border-left: 4px solid #a45a6c;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tab-content li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Spinner */
+.spinner-container {
+    background-color: #fcf6f9;
+}
+
+.spinner-border {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-width: 0.4em;
+    color: #a45a6c !important;
+}
+
+/* Toasts */
+.toast {
+    background-color: #fff;
+    border: 1px solid #e0c2c9;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.toast-header {
+    background-color: #fef1f5;
+    color: #a45a6c;
+    border-bottom: 1px solid #e0c2c9;
+}
+
+.toast-body {
+    color: #666;
+}
